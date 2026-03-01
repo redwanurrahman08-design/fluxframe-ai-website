@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FAQ — FluxFrame AI</title>
+  <meta name="description" content="FluxFrame AI FAQ: originality, duration control, formats, and editing requirements." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="base"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <div class="scan"></div>
+    <div class="fade"></div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark"></span>
+          <span>FluxFrame AI</span>
+        </a>
+        <nav class="navlinks">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="actions">
+          <a class="btn-secondary" href="generate.html?demo=1">View Demo</a>
+          <a class="btn-primary" href="generate.html">Generate Video</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section no-border">
+    <div class="container">
+      <h2 class="h2">FAQ</h2>
+      <p class="sub">Answers to common questions.</p>
+
+      <div class="grid" style="margin-top:18px;">
+        <div class="card feature">
+          <h3>Is the video original?</h3>
+          <p>Yes—FluxFrame generates the video from your prompt through its own generation and rendering pipeline.</p>
+        </div>
+        <div class="card feature">
+          <h3>Can I control duration?</h3>
+          <p>Yes—every video is limited to 30–120 seconds.</p>
+        </div>
+        <div class="card feature">
+          <h3>Can I make content for TikTok or YouTube?</h3>
+          <p>Yes—choose 9:16 for Reels/TikTok/Shorts, 16:9 for YouTube, or 1:1 for square.</p>
+        </div>
+        <div class="card feature">
+          <h3>Do I need editing software?</h3>
+          <p>No—FluxFrame is designed to generate and export a finished video directly from the website workflow.</p>
+        </div>
+      </div>
+
+      <div class="hero-actions" style="margin-top:18px;">
+        <a class="btn-primary" href="generate.html">Generate Video</a>
+        <a class="btn-secondary" href="index.html">Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>© <span id="y"></span> FluxFrame AI</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="generate.html">Generate</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

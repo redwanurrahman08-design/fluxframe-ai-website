@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — FluxFrame AI</title>
+  <meta name="description" content="Contact FluxFrame AI." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg">
+    <div class="base"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <div class="scan"></div>
+    <div class="fade"></div>
+  </div>
+
+  <header class="header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark"></span>
+          <span>FluxFrame AI</span>
+        </a>
+        <nav class="navlinks">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="actions">
+          <a class="btn-secondary" href="generate.html?demo=1">View Demo</a>
+          <a class="btn-primary" href="generate.html">Generate Video</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section no-border">
+    <div class="container">
+      <h2 class="h2">Contact</h2>
+      <p class="sub">This is a simple static contact page. If you want “submit form” saving messages, you’ll need a backend.</p>
+
+      <div class="card" style="margin-top:18px;">
+        <div class="help">Email</div>
+        <input type="email" id="email" placeholder="you@email.com" />
+
+        <div class="help" style="margin-top:12px;">Message</div>
+        <textarea id="msg" placeholder="Tell us what you need…"></textarea>
+
+        <div class="hero-actions" style="margin-top:12px;">
+          <a class="btn-primary" href="mailto:hello@fluxframe.ai?subject=FluxFrame%20AI%20Contact">
+            Email us
+          </a>
+          <a class="btn-secondary" href="generate.html">Go to Generator</a>
+        </div>
+
+        <div class="tiny">Tip: Replace <b>hello@fluxframe.ai</b> with your real email.</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>© <span id="y"></span> FluxFrame AI</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="index.html">Home</a>
+          <a href="faq.html">FAQ</a>
+          <a href="about.html">About</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

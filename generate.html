@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generate — FluxFrame AI</title>
+  <meta name="description" content="Paste your prompt (max 2500 words), choose 30–120 seconds, pick style + aspect ratio, then generate a video." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- background -->
+  <div class="bg">
+    <div class="base"></div>
+    <div class="blob b1"></div>
+    <div class="blob b2"></div>
+    <div class="blob b3"></div>
+    <div class="grid"></div>
+    <div class="scan"></div>
+    <div class="fade"></div>
+  </div>
+
+  <!-- header -->
+  <header class="header">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="mark"></span>
+          <span>FluxFrame AI</span>
+        </a>
+
+        <nav class="navlinks">
+          <a href="index.html#features">Features</a>
+          <a href="index.html#how">How it works</a>
+          <a href="index.html#faq">FAQ</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="actions">
+          <a class="btn-secondary" href="generate.html?demo=1">View Demo</a>
+          <a class="btn-primary" href="generate.html">Generate Video</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section no-border" style="padding-bottom:14px;">
+    <div class="container">
+      <h2 class="h2">Generate a video</h2>
+      <p class="sub">
+        Paste your prompt (max 2500 words), choose 30–120 seconds, select a style + aspect ratio, and generate.
+      </p>
+    </div>
+  </section>
+
+  <section class="gen">
+    <div class="container">
+      <div class="gen-grid">
+        <!-- LEFT: FORM -->
+        <div class="card">
+          <div class="label-row">
+            <div>
+              <div class="label">Prompt</div>
+              <div class="help">
+                Include storyline (hook → main points → proof → CTA), visual direction, on‑screen text, optional VO script, audience/language, and brand style.
+              </div>
+            </div>
+            <div class="counter">
+              Words
+              <strong id="wordStrong">0 / 2500</strong>
+            </div>
+          </div>
+
+          <textarea id="prompt" placeholder="Write your video prompt here…"></textarea>
+
+          <div class="row2">
+            <div class="field">
+              <div class="label">Duration (seconds)</div>
+              <div class="range-row">
+                <input id="duration" type="range" min="30" max="120" value="45" />
+                <div class="pill" id="durationLabel">45s</div>
+              </div>
+              <div class="help">Hard limits: 30s minimum, 120s maximum.</div>
+            </div>
+
+            <div class="field">
+              <div class="label">Style preset</div>
+              <select id="style">
+                <option value="neon" selected>Neon (cyber)</option>
+                <option value="cinematic">Cinematic</option>
+                <option value="minimal">Minimal</option>
+                <option value="clean_promo">Clean promo</option>
+                <option value="explainer">Explainer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="label">Aspect ratio</div>
+              <select id="aspectRatio">
+                <option value="9:16" selected>9:16 (TikTok/Reels/Shorts)</option>
+                <option value="16:9">16:9 (YouTube)</option>
+                <option value="1:1">1:1 (Square)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <div class="label">Audio & captions</div>
+
+              <div class="toggle">
+                <span>Auto captions</span>
+                <input id="captions" type="checkbox" checked />
+              </div>
+
+              <div class="toggle">
+                <span>Background audio</span>
+                <input id="backgroundAudio" type="checkbox" checked />
+              </div>
+
+              <div class="toggle">
+                <span>Voiceover</span>
+                <input id="voiceover" type="checkbox" checked />
+              </div>
+
+              <div class="field">
+                <div class="help" style="margin-top:10px;">Voice tone</div>
+                <select id="voiceTone">
+                  <option value="neutral">Neutral</option>
+                  <option value="energetic" selected>Energetic</option>
+                  <option value="calm">Calm</option>
+                  <option value="authoritative">Authoritative</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="brandkit">
+            <div class="label">Brand Kit (optional)</div>
+            <div class="help">Logo upload can be added later. These fields keep styling consistent.</div>
+
+            <div class="row2" style="margin-top:10px;">
+              <div class="field">
+                <div class="help">Brand name</div>
+                <input id="brandName" type="text" value="FluxFrame AI" />
+              </div>
+              <div class="field">
+                <div class="help">Font</div>
+                <input id="font" type="text" value="Inter" />
+              </div>
+
+              <div class="field">
+                <div class="help">Primary color</div>
+                <input id="primaryColor" type="text" value="#22D3EE" />
+              </div>
+              <div class="field">
+                <div class="help">Secondary color</div>
+                <input id="secondaryColor" type="text" value="#FF3DF2" />
+              </div>
+
+              <div class="field" style="grid-column: 1 / -1;">
+                <div class="help">Watermark text</div>
+                <input id="watermarkText" type="text" placeholder="@fluxframe" />
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn-secondary" id="sampleBtn" type="button">Try sample prompt</button>
+            <button class="btn-primary" id="generateBtn" type="button">Generate Video</button>
+          </div>
+
+          <div class="error" id="error" style="display:none;"></div>
+        </div>
+
+        <!-- RIGHT: OUTPUT -->
+        <div class="card">
+          <div class="label">Output</div>
+          <div class="help">
+            In demo mode, you’ll see a sample result. When you connect your real backend (ENGINE_URL in script.js),
+            this becomes a real video download.
+          </div>
+
+          <div id="output" class="output-box">
+            <div class="small">Generate to see storyboard + export link here.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-row">
+        <div>© <span id="y"></span> FluxFrame AI</div>
+        <div style="display:flex; gap:14px; flex-wrap:wrap;">
+          <a href="index.html">Home</a>
+          <a href="about.html">About</a>
+          <a href="faq.html">FAQ</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
